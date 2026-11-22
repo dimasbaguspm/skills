@@ -41,8 +41,18 @@ for dest in $DESTS; do
     [ -d "$src" ] || continue
     name=$(basename "$src")
     target="$dest/$name"
-    if [ -e "$target" ] || [ -L "$target" ]; then
-      rm -rf "$target"
+    if [ -L "$target" ]; then
+      # A link is ours to move: point it at this checkout.
+      rm -f "$target"
+    elif [ -e "$target" ]; then
+      # A real directory is somebody else's skill that happens to share a name. Deleting it loses work
+      # that is not in this repo, so it is refused and reported instead of replaced in silence.
+      if [ "${FORCE:-0}" = "1" ]; then
+        rm -rf "$target"
+      else
+        echo "skipped $target: a directory that is not a link (FORCE=1 replaces it)" >&2
+        continue
+      fi
     fi
     ln -sfn "$src" "$target"
   done

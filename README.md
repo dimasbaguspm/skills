@@ -1,6 +1,6 @@
 # skills
 
-General engineering workflow skills: ticket, MR, review, commit. Portable across agent tools (Pi, OpenCode, Claude Code, Hermes, Codex).
+Engineering workflow and design skills: ticket, MR, review, commit, and frontend design with an anti-slop pass. Portable across agent tools (Pi, OpenCode, Claude Code, Hermes, Codex).
 
 One source of truth. `git pull` updates every tool on every device.
 
@@ -41,9 +41,14 @@ skills/
   mr/SKILL.md
   review-mr/SKILL.md
   git-commit/SKILL.md
+  frontend-design/SKILL.md
 ```
 
 Each skill is a directory with `SKILL.md`. The directory name must match the `name` in the frontmatter.
+
+`install.sh` only ever replaces symlinks. A real directory at a destination keeps its own copy and is
+skipped with a warning, because deleting it would lose work that is not in this repo; `FORCE=1` replaces
+it anyway.
 
 ## Load it per tool
 
