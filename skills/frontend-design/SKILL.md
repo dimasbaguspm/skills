@@ -51,6 +51,7 @@ The tells are consistent. Each one has a fix that costs nothing:
 | Emoji or stock 3D shapes as icons | placeholder standing in for a decision | one icon set, monochrome, or no icons |
 | "Seamless. Powerful. Effortless." | adjectives instead of claims | a number, a unit, a limit, a name |
 | Dark by default with neon | the aesthetic of a tool nobody shipped | light unless the domain is a console |
+| Warm cream background, high-contrast serif headline, terracotta accent | the current default of every generated page | pick the palette from the subject, not from what the last page used |
 | Decorative wireframes/blobs pinned to the viewport | texture pretending to be structure | remove, or make it functional (progress, position) |
 
 The same list read as code review: uniform radii, gradient text, `backdrop-filter` everywhere,
@@ -58,7 +59,9 @@ The same list read as code review: uniform radii, gradient text, `backdrop-filte
 
 ## 4. Craft floor
 
-Not taste — a floor. Every item is checkable in the diff:
+Not taste — a floor. Every item is checkable in the diff. The enforced version lives in
+[`web-interface-guidelines`](../web-interface-guidelines/SKILL.md): load it beside this skill when the
+work is real UI rather than a visual draft.
 
 - **Type** — at most four sizes and two weights. Body 15–17px, line-height 1.5–1.7. Headings get the
   tight tracking; body never does.

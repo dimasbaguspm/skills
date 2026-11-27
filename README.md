@@ -1,6 +1,8 @@
 # skills
 
-Engineering workflow and design skills: ticket, MR, review, commit, and frontend design with an anti-slop pass. Portable across agent tools (Pi, OpenCode, Claude Code, Hermes, Codex).
+Engineering workflow and design skills: ticket, MR, review, commit, frontend design with an
+anti-slop pass, and enforceable interface rules. Portable across agent tools (Pi, OpenCode, Claude
+Code, Hermes, Codex).
 
 One source of truth. `git pull` updates every tool on every device.
 
@@ -42,9 +44,22 @@ skills/
   review-mr/SKILL.md
   git-commit/SKILL.md
   frontend-design/SKILL.md
+  web-interface-guidelines/
+    SKILL.md
+    references/rules.md
+    SOURCE.md
 ```
 
 Each skill is a directory with `SKILL.md`. The directory name must match the `name` in the frontmatter.
+A skill may bundle `references/` next to its `SKILL.md`; the directory is linked as a whole, so the
+files travel with it.
+
+### The two UI skills
+
+`frontend-design` decides what the page looks like — direction, type scale, what to delete.
+`web-interface-guidelines` decides whether it is operable — keyboard, focus, hit targets, forms,
+state in the URL. Taste without enforcement ships a beautiful page nobody can use; enforcement
+without taste ships a correct page nobody wants to. Load both for UI work.
 
 `install.sh` only ever replaces symlinks. A real directory at a destination keeps its own copy and is
 skipped with a warning, because deleting it would lose work that is not in this repo; `FORCE=1` replaces
