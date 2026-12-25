@@ -1,8 +1,8 @@
 # skills
 
-Engineering workflow and design skills: ticket, MR, review, commit, frontend design with an
-anti-slop pass, and enforceable interface rules. Portable across agent tools (Pi, OpenCode, Claude
-Code, Hermes, Codex).
+Engineering workflow, design, and backend skills: ticket, MR, review, commit, frontend design with an
+anti-slop pass, enforceable interface rules, MySQL/MariaDB schema design, and high-throughput backend
+concurrency. Portable across agent tools (Pi, OpenCode, Claude Code, Hermes, Codex).
 
 One source of truth. `git pull` updates every tool on every device.
 
@@ -48,6 +48,9 @@ skills/
     SKILL.md
     references/rules.md
     SOURCE.md
+  database-design/SKILL.md
+  backend-throughput/SKILL.md
+```
 ```
 
 Each skill is a directory with `SKILL.md`. The directory name must match the `name` in the frontmatter.

@@ -1,6 +1,6 @@
 ---
 name: review-mr
-description: Review a pull or merge request for security, correctness, and risk, reading the description and the diff against the target upstream. Use when the user asks to review a PR, MR, or branch.
+description: Use when the user asks to review a PR, MR, or branch. Reviews for security, correctness, and risk, reading the description and the diff against the target upstream, and posts inline comments.
 ---
 
 # Review MR

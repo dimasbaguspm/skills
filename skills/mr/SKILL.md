@@ -1,12 +1,12 @@
 ---
 name: mr
-description: Open a pull or merge request with the project's title and body conventions. Use when the user asks to create an MR, PR, or push a branch for review.
+description: "Use when the user asks to create an MR, PR, or push a branch for review. Opens it with the project's title and body conventions: `[ai:y|n][#ticket] type: subject` plus the standard sections."
 disable-model-invocation: true
 ---
 
 # MR
 
-Open a reviewable request. Create it with the `gh` CLI or the GitHub MCP server, whichever the harness exposes.
+Open a reviewable request. Create it with the `gh` CLI.
 
 ## Title
 
@@ -56,6 +56,7 @@ Closes #<n>
 2. Confirm it works: run the tests or verify the behavior by hand.
 3. Resolve the originating GitHub issue for `<TICKET>`: `gh issue view <n>` or the MCP `get_issue` tool. Confirm it is open and matches the change. Use its number in the title and `Closes #<n>` in the body.
 4. Write the title and body, then create the request:
-   - CLI: `gh pr create --title "<title>" --body-file <file>`
-   - MCP: the GitHub `create_pull_request` tool with the same title, body, base, and head.
+   ```bash
+   gh pr create --title "<title>" --body-file <file>
+   ```
 5. Report the URL and confirm the issue link resolved (no "Closes" error). Do not merge unless asked.

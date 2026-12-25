@@ -1,6 +1,6 @@
 ---
 name: ticket
-description: Break a plan, spec, or conversation into GitHub issues with the project's title and body conventions. Use when the user asks to create tickets or break work into issues.
+description: Use when the user asks to create tickets, break a plan or spec into issues, or slice work for GitHub. Uses the project's title and body conventions and vertical slices.
 disable-model-invocation: true
 ---
 
@@ -71,6 +71,7 @@ Example: `[auth]: rotate refresh tokens on reuse`
    gh issue develop <n> --checkout
    ```
 
-   Open the MR with `[#<n>]` in the title and `Closes #<n>` in the body. GitHub links issue, branch, and PR, then closes the issue on merge.
+   Open the MR with the `mr` skill's title format, `[ai:y][#<n>] <type>: <subject>`, and
+   `Closes #<n>` in the body. GitHub links issue, branch, and PR, then closes the issue on merge.
 
 Do not close or modify the parent issue.
