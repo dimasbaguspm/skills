@@ -1,8 +1,9 @@
 # skills
 
-Engineering workflow, design, and backend skills: ticket, MR, review, commit, frontend design with an
-anti-slop pass, enforceable interface rules, MySQL/MariaDB schema design, and high-throughput backend
-concurrency. Portable across agent tools (Pi, OpenCode, Claude Code, Hermes, Codex).
+Engineering workflow, design, backend, and product-ops skills: ticket, MR, review, commit, frontend
+design with an anti-slop pass, enforceable interface rules, MySQL/MariaDB schema design,
+high-throughput backend concurrency, and murahga catalog operations. Portable across agent tools
+(Pi, OpenCode, Claude Code, Hermes, Codex).
 
 One source of truth. `git pull` updates every tool on every device.
 
@@ -50,6 +51,7 @@ skills/
     SOURCE.md
   database-design/SKILL.md
   backend-throughput/SKILL.md
+  murahga-ops/SKILL.md
 ```
 ```
 
