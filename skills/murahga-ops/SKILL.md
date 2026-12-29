@@ -14,6 +14,7 @@ Production: `https://murahga.dimasbaguspm.dev` · Console: `/console` · Timezon
 - "Today" means WIB: `TZ=Asia/Jakarta date +%F`. Never enter a future date.
 - Never invent a price, product URL, or image URL. Ask for the missing value; use an existing category when obvious, or create one inline only when the user agrees.
 - **Price basis:** stored prices are the Shopee **app** price the user supplies (after app vouchers/discounts). The Shopee public/affiliate web page normally shows a higher base price (often a flat Rp20.000 or 2–20% higher). Never replace an app price with the public web price unless the user explicitly asks. Use the public page for product identity and as an upper bound: stored must be ≤ public; stored > public needs confirmation.
+- **Price validation ownership:** the user may validate prices themselves. When they say prices are handled, do not scrape Shopee or change prices; perform only the requested SKU edits and confirm the save.
 - SKU code is immutable after creation. Archive hides a SKU without deleting price history or collection references; restore brings it back.
 - Validate after every write and report the SKU code, price, and resulting status badge.
 
@@ -52,6 +53,15 @@ python3 <skill-dir>/scripts/verify_prices.py MG-XXXXX=129900 MG-YYYYY="Rp 595.75
 ```
 
    It fetches `/api/health` and every `/p/<CODE>`, fails on any mismatch, and exits non-zero. If the public page disagrees, wait a moment and re-check `/api/health` (`lastFetchedAt` should advance after console saves); do not claim the price shipped until the check passes.
+
+## Update affiliate link
+
+When the user supplies one or more `CODE <affiliate-url>` pairs (usually `https://s.shopee.co.id/...`):
+
+1. Reject anything that is not an `http(s)` URL or whose code does not exist; confirm unknown codes with the user.
+2. Open `/console/skus/<CODE>`, set **Link affiliate (opsional)** to the exact URL, leave all other fields (especially prices) untouched, and submit **Simpan perubahan**.
+3. Confirm the success notice and verify the public `/p/<CODE>` CTA **Cek harga di toko** points to the affiliate URL.
+4. Do not change prices or run price validation unless the user asks.
 
 ## Update, archive, or restore a SKU
 
