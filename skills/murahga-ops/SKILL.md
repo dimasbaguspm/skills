@@ -13,6 +13,7 @@ Production: `https://murahga.dimasbaguspm.dev` · Console: `/console` · Timezon
 - If `/console` shows the login page, stop and ask the user to sign in with an allowed Google account. Never ask for credentials or reuse someone else's session.
 - "Today" means WIB: `TZ=Asia/Jakarta date +%F`. Never enter a future date.
 - Never invent a price, product URL, or image URL. Ask for the missing value; use an existing category when obvious, or create one inline only when the user agrees.
+- **Price basis:** stored prices are the Shopee **app** price the user supplies (after app vouchers/discounts). The Shopee public/affiliate web page normally shows a higher base price (often a flat Rp20.000 or 2–20% higher). Never replace an app price with the public web price unless the user explicitly asks. Use the public page for product identity and as an upper bound: stored must be ≤ public; stored > public needs confirmation.
 - SKU code is immutable after creation. Archive hides a SKU without deleting price history or collection references; restore brings it back.
 - Validate after every write and report the SKU code, price, and resulting status badge.
 
@@ -72,6 +73,7 @@ Check both the console record and the live site.
 - Category exists and is active; image preview loads.
 - Active SKU has today's WIB price filled (no "Harga hari ini belum diisi" warning).
 - Price history dates are valid `YYYY-MM-DD`, never in the future, and each price is a positive integer IDR.
+- If comparing against the Shopee public/affiliate link: product title/image must match, and stored app price should be ≤ the public displayed price; a lower stored price is expected from app vouchers, not a mismatch to overwrite. If stored > public, report and confirm with the user before changing anything.
 
 ### Signal rules
 
@@ -113,4 +115,4 @@ Expected for an active SKU:
 - `/og/p/<CODE>.png`: 200 `image/png`.
 - `/sitemap.xml`: contains `/p/<CODE>`; absent when archived (archived `/p/<CODE>` must be 404).
 
-Report failures with the exact field or URL that failed, and fix through the console.
+Report failures with the exact field or URL that failed, and fix through the console. When Shopee public price and stored app price differ, report both and the gap; do not "fix" the stored app price downward/upward without user confirmation.
