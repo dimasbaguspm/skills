@@ -42,6 +42,15 @@ Production: `https://murahga.dimasbaguspm.dev` · Console: `/console` · Timezon
    - **Desktop table**: fill the `Harga <CODE> <name>` inputs (use **Sama** per row to copy the previous price) and press **Simpan semua**.
 5. A large price jump shows a warning. Only continue if the user or source confirms the new price; never dismiss it silently.
 6. Re-open `filter=todo` and confirm the SKU is no longer listed (or report what is still missing).
+7. **Confirm the saved price is shipped to the SKU.** Do not report success from the save notice alone:
+   - Console: `/console/skus/<CODE>` must show `Hari ini: Rp...` matching what you entered (or `/console/prices?date=YYYY-MM-DD&sku=<CODE>` shows the saved value).
+   - Public: `/p/<CODE>` title and body must contain that exact formatted price (`Rp595.754`). Run the bundled check for one or all changed SKUs:
+
+```sh
+python3 <skill-dir>/scripts/verify_prices.py MG-XXXXX=129900 MG-YYYYY="Rp 595.754"
+```
+
+   It fetches `/api/health` and every `/p/<CODE>`, fails on any mismatch, and exits non-zero. If the public page disagrees, wait a moment and re-check `/api/health` (`lastFetchedAt` should advance after console saves); do not claim the price shipped until the check passes.
 
 ## Update, archive, or restore a SKU
 
@@ -77,6 +86,14 @@ If the page shows a different price or badge, report the discrepancy before edit
 
 ### Live checks
 
+First confirm console and public agree on the price. `/console/skus/<CODE>` (`Harga terakhir` / `Hari ini`) must equal the price on `/p/<CODE>`; verify with the bundled script:
+
+```sh
+python3 <skill-dir>/scripts/verify_prices.py MG-XXXXX=129900
+```
+
+Then check the rest of the live surface:
+
 ```sh
 BASE=https://murahga.dimasbaguspm.dev
 CODE=MG-XXXXX
@@ -91,7 +108,7 @@ curl -fsS "$BASE/p/$CODE" | grep -Eo '<title>[^<]+|TERMURAH 30 HARI|TUNGGU DULU|
 
 Expected for an active SKU:
 - `/api/health`: `ok: true`, `lastError: null`, item count includes it.
-- `/p/<CODE>`: 200 with expected price/code/category and title.
+- `/p/<CODE>`: 200 with the exact same formatted price shown in the console, plus expected code/category and title.
 - `/img/<CODE>`: 200 `image/*` with the real product photo (not the placeholder SVG).
 - `/og/p/<CODE>.png`: 200 `image/png`.
 - `/sitemap.xml`: contains `/p/<CODE>`; absent when archived (archived `/p/<CODE>` must be 404).

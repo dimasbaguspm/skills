@@ -51,7 +51,9 @@ skills/
     SOURCE.md
   database-design/SKILL.md
   backend-throughput/SKILL.md
-  murahga-ops/SKILL.md
+  murahga-ops/
+    SKILL.md
+    scripts/verify_prices.py
 ```
 ```
 
